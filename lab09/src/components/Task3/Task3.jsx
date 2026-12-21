@@ -4,29 +4,20 @@ import { Footer } from "./Layout";
 import { products } from "../../data/products";
 
 function Task3() {
+  const categories = [...new Set(products.map((p) => p.category))];
 
-  const categories = [
-    ...new Set(products.map(p => p.category))
-  ];
+  const inStockCount = products.filter((p) => p.inStock).length;
 
-  const inStockCount = products.filter(
-    p => p.inStock
-  ).length;
-
-  const cheapest = products.reduce(
-    (min, product) =>
-      product.price < min.price ? product : min
+  const cheapest = products.reduce((min, product) =>
+    product.price < min.price ? product : min,
   );
 
   return (
     <div>
-
       <header className="catalogue-header">
-
         <h1>Product Catalogue</h1>
 
         <div className="statistics">
-
           <div className="stat-card">
             <p>Total Products</p>
             <h2>{products.length}</h2>
@@ -36,26 +27,20 @@ function Task3() {
             <p>Products In Stock</p>
             <h2>{inStockCount}</h2>
           </div>
-
         </div>
-
       </header>
 
       <div className="cheapest-banner">
         Cheapest Product: <strong>{cheapest.name}</strong>
-        {" - Rs. "}{cheapest.price}
+        {" - Rs. "}
+        {cheapest.price}
       </div>
 
-      {categories.map(category => (
-
-        <CategorySection
-          key={category}
-          category={category}
-        >
-
+      {categories.map((category) => (
+        <CategorySection key={category} category={category}>
           {products
-            .filter(p => p.category === category)
-            .map(product => (
+            .filter((p) => p.category === category)
+            .map((product) => (
               <ProductCard
                 key={product.id}
                 name={product.name}
@@ -63,15 +48,11 @@ function Task3() {
                 category={product.category}
                 inStock={product.inStock}
               />
-            ))
-          }
-
+            ))}
         </CategorySection>
-
       ))}
 
       <Footer />
-
     </div>
   );
 }
